@@ -77,24 +77,28 @@ const config: Config = {
       },
       items: [
         {
-          to: '/docs/quickstart',
-          label: 'Quickstart',
-          position: 'left',
-        },
-        {
-          to: '/docs/nano',
-          label: 'Nano',
+          type: 'docSidebar',
+          sidebarId: 'app',
+          label: 'Desktop app',
           position: 'left',
           className: 'navbar__link--accent',
         },
         {
-          to: '/docs/repository-graph',
-          label: 'Repository graph',
+          type: 'docSidebar',
+          sidebarId: 'terminal',
+          label: 'Terminal',
           position: 'left',
         },
         {
-          to: '/docs/migration',
-          label: 'Migrating from 0.2.x',
+          type: 'docSidebar',
+          sidebarId: 'nano',
+          label: 'Nano',
+          position: 'left',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'concepts',
+          label: 'Concepts',
           position: 'left',
         },
         {
@@ -108,17 +112,33 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Desktop app',
+          items: [
+            {label: 'Get started', to: '/docs/app'},
+            {label: 'Specifications and tasks', to: '/docs/app/specs-and-tasks'},
+            {label: 'Review changes', to: '/docs/app/review'},
+            {label: 'Files and Git', to: '/docs/app/files-and-git'},
+            {label: 'Models and settings', to: '/docs/app/settings'},
+          ],
+        },
+        {
+          title: 'Terminal',
           items: [
             {label: 'Quickstart', to: '/docs/quickstart'},
+            {label: 'HQ commands', to: '/docs/hq'},
+            {label: 'Supported agents', to: '/docs/agents'},
             {label: 'Configuration', to: '/docs/configuration'},
-            {label: 'HQ Commands', to: '/docs/hq'},
-            {label: 'State Machine', to: '/docs/state-machine'},
-            {label: 'Repository Graph', to: '/docs/repository-graph'},
-            {label: 'Project Memory', to: '/docs/project-memory'},
-            {label: 'Nano', to: '/docs/nano'},
             {label: 'Migrating from 0.2.x', to: '/docs/migration'},
-            {label: 'Local Models', to: '/docs/local-models'},
+          ],
+        },
+        {
+          title: 'Learn more',
+          items: [
+            {label: 'Nano', to: '/docs/nano'},
+            {label: 'Local models', to: '/docs/local-models'},
+            {label: 'State machine', to: '/docs/state-machine'},
+            {label: 'Repository graph', to: '/docs/repository-graph'},
+            {label: 'Project memory', to: '/docs/project-memory'},
           ],
         },
         {
@@ -136,15 +156,6 @@ const config: Config = {
               label: 'Issues',
               href: 'https://github.com/ferrus-dev/ferrus/issues',
             },
-          ],
-        },
-        {
-          title: 'More',
-          items: [
-            {
-              label: 'License (Apache 2.0)',
-              href: 'https://github.com/ferrus-dev/ferrus/blob/main/LICENSE',
-            },
             {
               label: 'Contributing',
               href: 'https://github.com/ferrus-dev/ferrus/blob/main/CONTRIBUTING.md',
@@ -155,7 +166,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} ferrus · Apache-2.0 · <a href="/security">Security</a>`,
+      copyright: `Copyright © ${new Date().getFullYear()} ferrus · <a href="https://github.com/ferrus-dev/ferrus/blob/main/LICENSE">Apache-2.0</a> · <a href="/security">Security</a>`,
     },
     prism: {
       theme: prismThemes.vsDark,

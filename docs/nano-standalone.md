@@ -26,10 +26,10 @@ Commands can affect files outside the workspace. See
 
 **1. Install the binary.**
 
-<InstallTabs defaultComponent="nano" />
+<InstallTabs components={['nano', 'all', 'ferrus']} />
 
 If you use Cargo, install it with
-`cargo install ferrus --version 0.6.0-alpha.1 --locked --profile dist --features nano-openai,nano-mcp --bin ferrus-nano`.
+`cargo install ferrus --version 0.7.0-alpha.1 --locked --profile dist --features nano-openai,nano-mcp --bin ferrus-nano`.
 
 **2. Create a provider file.** Start your model server, then point Nano at it.
 For a local LM Studio server, use the exact ID of the loaded model:

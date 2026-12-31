@@ -1,28 +1,21 @@
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 
+// One sidebar for each section of the navigation bar.
 const sidebars: SidebarsConfig = {
-  docsSidebar: [
-    'quickstart',
-    'configuration',
-    'hq',
-    'spec-and-milestones',
+  app: [
+    'app/start',
+    'app/specs-and-tasks',
+    'app/review',
+    'app/files-and-git',
+    'app/settings',
+  ],
+  terminal: ['quickstart', 'hq', 'agents', 'configuration', 'migration'],
+  nano: ['nano', 'nano-standalone', 'nano-hq', 'local-models'],
+  concepts: [
     'state-machine',
-    {
-      type: 'category',
-      label: 'Repository intelligence',
-      collapsed: false,
-      items: ['repository-graph', 'project-memory'],
-    },
-    'agents',
-    {
-      type: 'category',
-      label: 'Nano',
-      collapsed: false,
-      link: {type: 'doc', id: 'nano'},
-      items: ['nano-standalone', 'nano-hq'],
-    },
-    'migration',
-    'local-models',
+    'spec-and-milestones',
+    'repository-graph',
+    'project-memory',
   ],
 };
 

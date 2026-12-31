@@ -1,0 +1,52 @@
+.window {
+  position: relative;
+  overflow: hidden;
+  background: #141413;
+  border: 1px solid var(--ferrus-border-bright);
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px rgba(255, 122, 26, 0.06),
+    0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+:global(.markdown) .window {
+  margin: 1.5rem 0;
+}
+
+.whole {
+  border-radius: 12px;
+  box-shadow:
+    0 0 60px rgba(255, 122, 26, 0.14),
+    0 30px 80px rgba(0, 0, 0, 0.75);
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* In percent of the window, so that they stay in its top bar at every size. */
+.lights {
+  position: absolute;
+  top: 2.4%;
+  left: 1.6%;
+  display: flex;
+  justify-content: space-between;
+  width: 4.2%;
+}
+
+.lights i {
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.lights i:nth-child(2) {
+  background: #febc2e;
+}
+
+.lights i:nth-child(3) {
+  background: #28c840;
+}

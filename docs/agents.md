@@ -62,8 +62,9 @@ not yet supported.
 
 ### Nano
 
-Nano is ferrus's built-in agent harness and talks to an OpenAI-compatible
-Chat Completions endpoint, such as a local LM Studio server. Pair it with an
+Nano is ferrus's built-in agent harness. In the terminal it talks to an
+OpenAI-compatible Chat Completions endpoint, such as a local LM Studio server.
+It is also the agent of the [desktop app](/docs/app). Pair it with an
 external supervisor, or use it for both roles:
 
 ```bash

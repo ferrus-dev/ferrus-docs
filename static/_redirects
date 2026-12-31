@@ -3,5 +3,5 @@
 /cli/install.sh   https://github.com/ferrus-dev/ferrus/releases/latest/download/install.sh   302
 /cli/install.ps1  https://github.com/ferrus-dev/ferrus/releases/latest/download/install.ps1  302
 
-# /nano/install.sh and /nano/install.ps1 are static wrappers (static/nano/), not
-# redirects: a redirect can't pass the component selection to the shared installer.
+# The scripts under /app/ and /nano/ are static wrappers (static/app/, static/nano/),
+# not redirects: a redirect can't pass the component selection to the shared installer.

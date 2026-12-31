@@ -169,6 +169,6 @@ non-zero:
   `nano_limit_*`.
 
 Budgets belong to the work phase, so restarting Nano doesn't refill them, and
-changing settings doesn't silently restart the task. For longer tasks, raise
-`session_tokens` (for example `session_tokens = 2000000`) before the next
-work phase.
+changing settings doesn't silently restart the task. If you set
+`session_tokens`, `session_requests`, or `session_minutes`, raise it before the
+next work phase of a longer task.

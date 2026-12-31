@@ -4,7 +4,7 @@ import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
 
 type InstallTarget = 'windows' | 'unix';
-type InstallComponent = 'all' | 'nano' | 'ferrus';
+type InstallComponent = 'app' | 'all' | 'nano' | 'ferrus';
 
 const INSTALL_TARGETS: Array<{
   id: InstallTarget;
@@ -21,6 +21,15 @@ const INSTALL_COMPONENTS: Array<{
   summary: string;
   commands: Record<InstallTarget, string>;
 }> = [
+  {
+    id: 'app',
+    label: 'Desktop app',
+    summary: 'The desktop app, with a ferrus of its own. It changes no other installation.',
+    commands: {
+      windows: 'irm https://ferrus.dev/app/install.ps1 | iex',
+      unix: 'curl -fsSL https://ferrus.dev/app/install.sh | sh',
+    },
+  },
   {
     id: 'all',
     label: 'Full bundle',
@@ -100,13 +109,17 @@ function Selector<Id extends string>({
   );
 }
 
+/** The first of `components` is selected. With only one, there is nothing to choose but the system. */
 export default function InstallTabs({
-  defaultComponent = 'all',
+  components = ['all', 'nano', 'ferrus'],
 }: {
-  defaultComponent?: InstallComponent;
+  components?: InstallComponent[];
 }) {
   const [activeTarget, setActiveTarget] = useState<InstallTarget>('windows');
-  const [activeComponent, setActiveComponent] = useState(defaultComponent);
+  const [activeComponent, setActiveComponent] = useState(components[0]);
+  const choices = INSTALL_COMPONENTS.filter((option) =>
+    components.includes(option.id),
+  );
   const target =
     INSTALL_TARGETS.find((option) => option.id === activeTarget) ??
     INSTALL_TARGETS[0];
@@ -121,12 +134,14 @@ export default function InstallTabs({
   return (
     <div className={styles.installTabs}>
       <div className={styles.tabList}>
-        <Selector
-          label="What to install"
-          options={INSTALL_COMPONENTS}
-          selected={activeComponent}
-          onSelect={setActiveComponent}
-        />
+        {choices.length > 1 && (
+          <Selector
+            label="What to install"
+            options={choices}
+            selected={activeComponent}
+            onSelect={setActiveComponent}
+          />
+        )}
         <Selector
           label="Operating system"
           options={INSTALL_TARGETS}
@@ -139,10 +154,12 @@ export default function InstallTabs({
         {component.commands[activeTarget]}
       </CodeBlock>
 
-      <p className={styles.summary}>
-        <span className={styles.prompt}>// </span>
-        {component.summary}
-      </p>
+      {choices.length > 1 && (
+        <p className={styles.summary}>
+          <span className={styles.prompt}>// </span>
+          {component.summary}
+        </p>
+      )}
     </div>
   );
 }

@@ -2,34 +2,37 @@ import type {ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import CodeBlock from '@theme/CodeBlock';
-import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
+import AppWindow from '@site/src/components/AppWindow';
 import FerrusLogo from '@site/src/components/FerrusLogo';
 import InstallTabs from '@site/src/components/InstallTabs';
 import IsoGrid from '@site/src/components/IsoGrid';
+import Loop from '@site/src/components/Loop';
 
 import styles from './index.module.css';
 
+const DESCRIPTION =
+  'Agents write the code. A state machine decides when it is done. Ferrus is an open source desktop app and terminal tool that plans, checks, merges, and reviews the work of AI coding agents in explicit steps.';
+
 function Hero() {
-  const {siteConfig} = useDocusaurusContext();
   return (
-    <header className={clsx(styles.hero)}>
+    <header className={styles.hero}>
       <IsoGrid />
       <div className={styles.heroInner}>
         <div className={styles.logoHolder}>
           <FerrusLogo />
         </div>
-        <p className={styles.tagline}>{siteConfig.tagline}</p>
+        <Heading as="h1" className={styles.headline}>
+          Deterministic orchestration of AI agents for real software work.
+        </Heading>
         <p className={styles.subTagline}>
           <span className={styles.dim}>// </span>
-          A Supervisor → Executor → Reviewer state machine for coding agents.
+          Agents write the code. A state machine decides when it&apos;s done.
         </p>
         <div className={styles.buttons}>
-          <Link
-            className="button button--primary button--lg"
-            to="/docs/quickstart">
+          <Link className="button button--primary button--lg" to="/docs/app">
             Get started
           </Link>
           <Link
@@ -39,9 +42,9 @@ function Hero() {
           </Link>
         </div>
         <div className={styles.badgeRow}>
-          <span className={styles.badge}>alpha · v0.6.0</span>
+          <span className={styles.badge}>alpha · v0.7.0</span>
+          <span className={styles.badge}>macOS · Linux · Windows</span>
           <span className={styles.badge}>Apache-2.0</span>
-          <span className={styles.badge}>Rust 1.95+</span>
         </div>
       </div>
     </header>
@@ -50,179 +53,200 @@ function Hero() {
 
 function Install() {
   return (
-  <section className={styles.section}>
-    <div className="container">
-      <Heading as="h2" className={styles.sectionTitle}>
-        <span className={styles.prompt}>$</span> Install
-      </Heading>
-
-      <p className={styles.sectionLead}>
-        ferrus ships as a single Rust crate with two binaries:{' '}
-        <code>ferrus</code> and <code>ferrus-nano</code>. Install either or
-        both with one command, from crates.io, or build from source.
-      </p>
-
-      <div className={styles.installPrimary}>
-        <h3 className={styles.colTitle}>Quick install</h3>
-        <InstallTabs />
+    <section className={styles.section}>
+      <div className="container">
+        <Heading as="h2" className={styles.sectionTitle}>
+          <span className={styles.prompt}>$</span> Install
+        </Heading>
+        <p className={styles.sectionLead}>
+          One command, on Linux, Windows, or a Mac with Apple Silicon.
+        </p>
+        <InstallTabs components={['app']} />
+        <AppWindow
+          name="review"
+          width={2480}
+          height={1640}
+          sizes="(max-width: 1440px) 94vw, 1290px"
+          alt="The changes of a task in Ferrus. A comment asks whether a link without a date would expire at once, Nano has answered it and changed two files, and a second comment waits to be sent."
+          whole
+          eager
+        />
       </div>
-
-      <div className={styles.twoCol}>
-        <div>
-          <h3 className={styles.colTitle}>From crates.io</h3>
-          <CodeBlock language="bash">{`# alpha releases need an exact version
-cargo install --locked ferrus@0.6.0-alpha.1
-# with the experimental Nano agent and ferrus-nano:
-cargo install --locked ferrus@0.6.0-alpha.1 --features nano-openai,nano-mcp`}</CodeBlock>
-        </div>
-
-        <div>
-          <h3 className={styles.colTitle}>From source</h3>
-          <CodeBlock language="bash">{`# latest main — tracks the repo
-git clone https://github.com/ferrus-dev/ferrus
-cd ferrus
-cargo install --path .`}</CodeBlock>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
   );
 }
 
-function QuickStart() {
+function Idea() {
   return (
     <section className={clsx(styles.section, styles.sectionAlt)}>
       <div className="container">
         <Heading as="h2" className={styles.sectionTitle}>
-          <span className={styles.prompt}>$</span> Quick start
+          <span className={styles.prompt}>$</span> Agents are workers, not
+          oracles
         </Heading>
         <p className={styles.sectionLead}>
-          From any project directory, scaffold ferrus, register your agents,
-          and drop into HQ.
+          Ask a coding agent for a feature, and one model plans it, writes it,
+          judges its own work, and tells you that it&apos;s done. Ferrus takes
+          the last word away from it. Each step has its own role, and plain
+          code decides what happens next.
         </p>
-        <CodeBlock language="bash">{`ferrus init                                                  # scaffold ferrus.toml + .ferrus/
-ferrus register --supervisor claude-code --executor codex    # write agent configs
-ferrus                                                       # enter HQ`}</CodeBlock>
-        <p className={styles.sectionLead}>
-          Inside HQ, type <code>/spec</code> to draft a written spec first,
-          or <code>/task</code> to go straight in. A supervisor spawns, you describe
-          what you want, and the Executor → Reviewer loop runs automatically
-          until the task is <strong style={{color: 'var(--ferrus-green)'}}>Complete</strong>.
+        <Loop />
+        <p className={styles.also}>
+          That is what we mean by deterministic: not that the model is always
+          right, but that the path is always the same. No task skips its checks
+          because a model was sure of itself.{' '}
+          <Link to="/docs/state-machine">See the state machine →</Link>
         </p>
       </div>
     </section>
   );
 }
 
-function Nano() {
+const STEPS = [
+  {
+    title: 'Start with an idea',
+    body: 'Say what you want. Nano, the agent inside Ferrus, reads the project, asks what is unclear, and proposes a specification with milestones. When you save it, it becomes a file in your repository.',
+    link: {to: '/docs/app/specs-and-tasks', label: 'Specifications and tasks'},
+    picture: {
+      name: 'plan',
+      width: 1800,
+      height: 1240,
+      alt: 'A draft of a specification with three requirements and five milestones, and a button to save it.',
+    },
+  },
+  {
+    title: 'Let the milestones run',
+    body: 'Start one milestone, or all that are ready. Each becomes a task with a Git worktree of its own, so you can go on working. What passes your checks is merged into your files. What fails them goes back to Nano with the report.',
+    link: {to: '/docs/app/specs-and-tasks#the-queue', label: 'How the queue works'},
+    picture: {
+      name: 'tasks',
+      width: 1800,
+      height: 1166,
+      alt: 'The queue is running. Two milestones are done, two are executing at the same time, and one waits for them.',
+    },
+  },
+  {
+    title: 'Comment on a line, get a change',
+    body: 'Read what a task changed and write comments where something is off. Send them together: Nano changes the code or says why not, and answers below each comment.',
+    link: {to: '/docs/app/review', label: 'Reviewing changes'},
+    picture: {
+      name: 'answer',
+      width: 1430,
+      height: 816,
+      alt: 'A comment at a line of Rust code: "None < Some(now) is true. So a link without a date would be gone at once?" Nano answers that this is right, and that it is corrected and covered by a test.',
+    },
+  },
+];
+
+function Steps() {
   return (
     <section className={styles.section}>
       <div className="container">
         <Heading as="h2" className={styles.sectionTitle}>
-          <span className={styles.prompt}>$</span> Nano
+          <span className={styles.prompt}>$</span> How it works
         </Heading>
-        <p className={styles.sectionLead}>
-          New in 0.6: ferrus's native agent harness is interactive, and it
-          runs on its own. <code>ferrus-nano</code> opens a coding conversation
-          in any directory, Git or not, against a local OpenAI-compatible model
-          such as LM Studio, with no HQ, registration, or task database.
-        </p>
-        <CodeBlock language="bash">{`ferrus-nano --workspace . --interactive                     # talk to it in this directory
-ferrus-nano --workspace . --prompt "Fix the failing test"   # or send one headless request
-ferrus-nano --workspace . --interactive --resume <id>       # pick up an earlier session`}</CodeBlock>
-        <p className={styles.sectionLead}>
-          Inside HQ, <code>/executor</code> opens the same conversation on your
-          project and <code>/attach</code> lets you steer a running task. Nano
-          can now play every role: Supervisor, Executor, Reviewer, and
-          Consultant, calling ferrus operations directly in Rust with no MCP
-          round-trip.
-        </p>
-        <p className={styles.sectionLead}>
-          It ships with digest-checked patches, bounded shell sessions, a
-          token-budgeted working set with compaction, opt-in stdio MCP tools,
-          and crash recovery that reconciles every in-flight effect.
-          Experimental, and not sandboxed: commands run with your permissions.
-        </p>
-        <p className={styles.sectionLead}>
-          <Link to="/docs/nano-standalone">Get started with standalone Nano →</Link>
-          {' · '}
-          <Link to="/docs/nano">Read the Nano docs →</Link>
+        {STEPS.map((step) => (
+          <div key={step.title} className={styles.step}>
+            <div className={styles.stepText}>
+              <Heading as="h3" className={styles.stepTitle}>
+                {step.title}
+              </Heading>
+              <p className={styles.sectionLead}>{step.body}</p>
+              <Link to={step.link.to}>{step.link.label} →</Link>
+            </div>
+            <AppWindow
+              {...step.picture}
+              sizes="(max-width: 996px) 92vw, 700px"
+            />
+          </div>
+        ))}
+        <p className={styles.also}>
+          Also in the app: an editor with errors, definitions, and completions
+          from your language servers, Git with branches and worktrees, token
+          usage for each task, MCP servers, and skills.{' '}
+          <Link to="/docs/app/files-and-git">See the rest →</Link>
         </p>
       </div>
     </section>
   );
 }
 
-function RepositoryGraph() {
+const COMPARISON = [
+  {
+    question: '"It\'s done" means',
+    chat: 'The model says so.',
+    ferrus: 'Your checks passed, in the worktree and again in your files.',
+  },
+  {
+    question: 'The code is judged by',
+    chat: 'The model that wrote it.',
+    ferrus: 'Your checks, a Supervisor that did not write it, and you.',
+  },
+  {
+    question: 'The plan is',
+    chat: 'Somewhere up in the chat.',
+    ferrus: 'A specification in your repository that you can edit and commit.',
+  },
+  {
+    question: 'The state is in',
+    chat: 'The context of the model.',
+    ferrus: 'A local database that survives a crash and a restart.',
+  },
+  {
+    question: 'When it goes wrong',
+    chat: 'You notice, and ask again.',
+    ferrus:
+      'The task goes back with the report. After a few rounds it stops and says why.',
+  },
+];
+
+const REASONS = [
+  {
+    title: 'The models are yours to choose',
+    body: 'Use a local server such as LM Studio, or Anthropic, OpenAI, or GitHub Copilot. Planning and coding can each have their own model.',
+  },
+  {
+    title: 'It runs on your computer',
+    body: 'There is no Ferrus account and no Ferrus server. Your code goes to the model provider you choose, and with a local one it stays with you.',
+  },
+  {
+    title: 'It is open source',
+    body: 'Ferrus is written in Rust, under the Apache 2.0 license. The app, the agent, and the scheduler are in one repository.',
+  },
+];
+
+function Why() {
   return (
     <section className={clsx(styles.section, styles.sectionAlt)}>
       <div className="container">
         <Heading as="h2" className={styles.sectionTitle}>
-          <span className={styles.prompt}>$</span> Repository graph
+          <span className={styles.prompt}>$</span> Why Ferrus
         </Heading>
-        <p className={styles.sectionLead}>
-          New in 0.4: an optional, machine-local structural index of your
-          repository. Agents query it by symbol, path, and relationship instead
-          of re-grepping the codebase on every spawn — and every fact comes back
-          with its evidence location, extractor, and confidence.
-        </p>
-        <CodeBlock language="bash">{`ferrus graph index                        # build the snapshot (incremental)
-ferrus graph status                       # availability, freshness, fact counts
-ferrus graph search RuntimeTaskContext    # ranked, evidence-backed lookup
-ferrus graph context --symbol <key>       # bounded context packet`}</CodeBlock>
-        <p className={styles.sectionLead}>
-          Snapshots are immutable and atomically published. Executors query
-          their own worktree view — a pinned baseline plus a changed-file
-          overlay — so parallel tasks never see each other's work in progress.
-          The index is opt-in, entirely local, rebuildable, and safe to delete:
-          an absent graph never blocks the task loop.
-        </p>
-        <p className={styles.sectionLead}>
-          <Link to="/docs/repository-graph">Read the repository graph docs →</Link>
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Features() {
-  const features = [
-    {
-      title: 'Deterministic',
-      body: 'Not a chat. A real state machine with explicit transitions, retries, and review cycles.',
-    },
-    {
-      title: 'Agent-agnostic',
-      body: 'Claude Code, Codex, Qwen Code, goose, opencode, and the native Nano harness are interchangeable workers — including local models.',
-    },
-    {
-      title: 'Crash-safe',
-      body: 'Runtime state lives in SQLite. Agents are stateless between runs — restarts resume exactly where you left off.',
-    },
-    {
-      title: 'No hidden context',
-      body: 'Everything the agents see lives in plain files you can read, scoped per task under .ferrus/tasks/ and .ferrus/runs/.',
-    },
-    {
-      title: 'Repository-aware',
-      body: 'An optional local graph indexes structure, symbols, and relationships so agents navigate instead of rediscovering — every fact evidence-backed and snapshot-pinned.',
-    },
-    {
-      title: 'Remembers decisions',
-      body: 'Project memory keeps approved outcomes, milestones, and deviations queryable, so settled questions stay settled across specs.',
-    },
-  ];
-  return (
-    <section className={styles.section}>
-      <div className="container">
-        <Heading as="h2" className={styles.sectionTitle}>
-          <span className={styles.prompt}>$</span> Why ferrus
-        </Heading>
+        <table className={styles.comparison}>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col">One agent in a chat</th>
+              <th scope="col">Ferrus</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARISON.map((row) => (
+              <tr key={row.question}>
+                <th scope="row">{row.question}</th>
+                <td data-label="Chat">{row.chat}</td>
+                <td data-label="Ferrus">{row.ferrus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className={styles.featureGrid}>
-          {features.map((f) => (
-            <div key={f.title} className={styles.featureCard}>
-              <div className={styles.featureTitle}>&gt; {f.title}</div>
-              <div className={styles.featureBody}>{f.body}</div>
+          {REASONS.map((reason) => (
+            <div key={reason.title} className={styles.featureCard}>
+              <Heading as="h3" className={styles.featureTitle}>
+                {reason.title}
+              </Heading>
+              <div className={styles.featureBody}>{reason.body}</div>
             </div>
           ))}
         </div>
@@ -231,19 +255,50 @@ function Features() {
   );
 }
 
+function Terminal() {
+  return (
+    <section className={styles.section}>
+      <div className="container">
+        <Heading as="h2" className={styles.sectionTitle}>
+          <span className={styles.prompt}>$</span> Prefer the terminal?
+        </Heading>
+        <div className={styles.twoCol}>
+          <div>
+            <p className={styles.sectionLead}>
+              Ferrus HQ runs the same tasks in a terminal, with the agents you
+              already use: Claude Code, Codex, Qwen Code, goose, or opencode.
+              One agent plans and reviews, another one writes the code, and
+              every submission is reviewed before it is accepted.
+            </p>
+            <p>
+              <Link to="/docs/quickstart">Terminal quickstart →</Link>
+            </p>
+          </div>
+          <div>
+            <CodeBlock language="bash">{`curl -fsSL https://ferrus.dev/cli/install.sh | sh
+
+ferrus init
+ferrus register --supervisor claude-code --executor codex
+ferrus`}</CodeBlock>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Home(): ReactNode {
-  const {siteConfig} = useDocusaurusContext();
   return (
     <Layout
-      title={siteConfig.title}
-      description={siteConfig.tagline}>
+      title="Deterministic orchestration of AI coding agents"
+      description={DESCRIPTION}>
       <Hero />
       <main>
         <Install />
-        <QuickStart />
-        <Nano />
-        <RepositoryGraph />
-        <Features />
+        <Idea />
+        <Steps />
+        <Why />
+        <Terminal />
       </main>
     </Layout>
   );

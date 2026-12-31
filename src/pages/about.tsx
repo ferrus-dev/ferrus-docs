@@ -19,11 +19,12 @@ export default function About(): ReactNode {
 
             <h2 className={styles.colTitle}>What is Ferrus</h2>
             <p className={styles.sectionLead}>
-              Ferrus is a deterministic orchestrator for AI coding agents. It
-              drives a <strong>Supervisor → Executor → Reviewer</strong> state
-              machine so agents like Claude Code, Codex, Qwen Code, goose, and
-              opencode can carry out real software tasks through explicit,
-              inspectable transitions instead of an open-ended chat.
+              Ferrus lets AI coding agents work from a plan. It comes as a{' '}
+              <Link to="/docs/app">desktop app</Link> with an agent of its own,
+              and as <Link to="/docs/quickstart">HQ in the terminal</Link>,
+              which runs Claude Code, Codex, Qwen Code, goose, and opencode.
+              Both turn a specification into tasks and drive each task through
+              explicit, inspectable states instead of an open-ended chat.
             </p>
 
             <h2 className={styles.colTitle}>Philosophy</h2>

@@ -25,7 +25,7 @@ From [crates.io](https://crates.io/crates/ferrus). ferrus only has alpha
 releases so far, so `cargo install` needs an explicit version:
 
 ```bash
-cargo install ferrus --version 0.7.0-alpha.1 --locked
+cargo install ferrus --version 0.7.1-alpha.1 --locked
 ```
 
 Or build from source:
@@ -50,8 +50,9 @@ The install scripts read these environment variables:
 | Variable | Default | Meaning |
 |---|---|---|
 | `FERRUS_INSTALL_DIR` | `~/.local/bin` (`$XDG_BIN_HOME` if set), or `%LOCALAPPDATA%\ferrus\bin` on Windows | Where the binaries go. |
-| `FERRUS_INSTALL_VERSION` | `latest` | An exact release tag, such as `v0.7.0-alpha.1`. Tags before 0.7.0 have no `v`. |
+| `FERRUS_INSTALL_VERSION` | `latest` | An exact release tag, such as `v0.7.1-alpha.1`. Tags before 0.7.0 have no `v`. |
 | `FERRUS_INSTALL_COMPONENTS` | `all` | `all`, `ferrus`, `nano`, or `desktop`, which `all` does not include. An explicit `--components` or `-Components` takes precedence. The installers of the [desktop app](/docs/app) and of Standalone Nano always install their own. |
+| `FERRUS_INSTALL_MENU` | `1` | `0` installs the desktop app on Linux or Windows without an entry in the menu of applications. |
 
 ```bash
 curl -fsSL https://ferrus.dev/cli/install.sh | FERRUS_INSTALL_DIR="$HOME/bin" sh

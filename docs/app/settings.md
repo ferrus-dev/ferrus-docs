@@ -24,6 +24,11 @@ GitHub supports the use of a subscription in tools that it has an agreement with
 may refuse it, or restrict an account that uses it. That risk is yours.
 :::
 
+If you have Copilot from a company, it may have to [allow Copilot
+CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/administer-copilot-cli-for-your-enterprise) first. If the
+address that the provider shows contains `individual`, you signed in with a personal account: sign in on github.com with
+the one of the company, and connect Copilot again.
+
 Addresses and keys are stored encrypted on your computer. The key for them is in the Keychain on macOS, in the keyring of
 your desktop on Linux, and in the Credential Manager on Windows. Without a keyring, it is in a file that only you can read.
 

@@ -39,7 +39,7 @@ each one. Use a project that is in Git.
 | Windows | `x86_64`, Windows 10 or newer | `%LOCALAPPDATA%\Programs\Ferrus`, with an entry in the Start menu |
 
 - The app has a `ferrus` of its own. It needs no other installation and changes none.
-- To update it, quit it and run the same command.
+- It [updates from its window](#updates).
 - The installer verifies the checksum of the archive. If you download an archive with a browser instead, macOS blocks
   the app until you allow it in System Settings, and Windows may show a SmartScreen warning: the app is not notarized
   and has no certificate.
@@ -74,3 +74,16 @@ tests the work.
 - For something larger, open **Specifications** and choose "Write with Nano".
 
 [Specifications and tasks](/docs/app/specs-and-tasks) goes on from here.
+
+## Updates
+
+When there is a newer release, the sidebar offers it. "Update" downloads and checks it while you go on working. Then
+Ferrus closes and opens again with the new version. If Nano is working, or you have text that is not saved or sent, it
+asks first.
+
+- Ferrus asks crates.io and GitHub for a new release when it starts, and every four hours.
+- If the update fails, your version stays and the app says why.
+- To update by hand, quit the app and run the command from [step 1](#1-install) again. Versions before 0.7.1 can only be
+  updated this way.
+- This changes only the app. If you also use Ferrus in the terminal, [install that again](/docs/quickstart#1-install)
+  too.

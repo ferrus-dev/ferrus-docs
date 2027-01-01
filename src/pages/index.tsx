@@ -42,7 +42,7 @@ function Hero() {
           </Link>
         </div>
         <div className={styles.badgeRow}>
-          <span className={styles.badge}>alpha · v0.7.0</span>
+          <span className={styles.badge}>alpha · v0.7.1</span>
           <span className={styles.badge}>macOS · Linux · Windows</span>
           <span className={styles.badge}>Apache-2.0</span>
         </div>

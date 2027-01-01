@@ -67,6 +67,9 @@ changes of each one. After the last milestone, you can have the
 The page of the task says why. "Start again" lets Nano go on from the files it left. If the cause is a limit or a model
 server that does not answer, correct that first.
 
+If Ferrus cannot start a task, for example because Git cannot read a file, it tries three times while other tasks go on.
+Then the task fails with what Git said, and you can start it again.
+
 "Run checks" on the page of a specification runs the checks in your own files. If they do not pass, "Fix" gives the
 report to Nano as a task.
 

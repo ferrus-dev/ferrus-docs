@@ -61,7 +61,7 @@ Cargo's default feature set does **not** include Nano, and ferrus only has
 alpha releases so far, so name both the version and the features:
 
 ```bash
-cargo install ferrus --version 0.7.0-alpha.1 --locked --profile dist --features nano-openai,nano-mcp
+cargo install ferrus --version 0.7.1-alpha.1 --locked --profile dist --features nano-openai,nano-mcp
 ```
 
 This installs both binaries. Add `--bin ferrus-nano` to install only the

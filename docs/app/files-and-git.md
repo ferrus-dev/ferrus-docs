@@ -48,6 +48,10 @@ is fast enough. Nothing is sent from files that Git ignores.
 Git uses the sign-in it already has, and Ferrus never asks for a password. If something could lose work, such as a switch
 over files that you have not committed, nothing changes and the app says why.
 
+While Ferrus copies your files for a new task, a commit, a pull, or a switch waits for it, for a minute at most. "Stop"
+ends the wait. While Ferrus merges a finished task or runs the checks in your files, the app asks you to try again when
+that is done.
+
 ## Usage
 
 The page of a task and the page of a specification show what Nano used: tokens, the share from the cache, requests, and
